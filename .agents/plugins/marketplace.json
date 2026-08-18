@@ -675,7 +675,7 @@
       "displayName": "Designer Skill",
       "source": {
         "source": "local",
-        "path": "./plugins/Pythoughts-labs/designer-skill"
+        "path": "./plugins/PyModel/designer-skill"
       },
       "policy": {
         "installation": "AVAILABLE",

@@ -11,6 +11,7 @@
 [![plug_and_play](https://img.shields.io/badge/plug_&_play-zero_config-10b981?style=for-the-badge)](#setup)
 [![npm](https://img.shields.io/npm/v/designer-skill-mcp?style=for-the-badge&logo=npm&logoColor=white&color=0ea5e9)](https://www.npmjs.com/package/designer-skill-mcp)
 [![downloads](https://img.shields.io/npm/dt/designer-skill-mcp?style=for-the-badge&logo=npm&logoColor=white&color=c9a84c&label=DOWNLOADS)](https://www.npmjs.com/package/designer-skill-mcp)
+[![skills.sh](https://img.shields.io/badge/skills.sh-designer--skill-111827?style=for-the-badge)](https://skills.sh/pymodel/designer-skill)
 [![license](https://img.shields.io/badge/license-MIT-10b981?style=for-the-badge)](LICENSE)
 
 <br />
@@ -104,6 +105,12 @@ Add the server. Ask in plain language. The agent handles the rest.
 
 </div>
 
+### Skills CLI
+
+```bash
+npx skills add PyModel/designer-skill --skill designer-skill
+```
+
 ### Plugin (recommended)
 
 <div align="center">
@@ -117,17 +124,17 @@ Add the server. Ask in plain language. The agent handles the rest.
 One install gets both the skill and the MCP server:
 
 ```
-/plugin marketplace add Pythoughts-labs/designer-skill
-/plugin install designer-skill@pythoughts-labs
+/plugin marketplace add PyModel/designer-skill
+/plugin install designer-skill@pymodel
 ```
 
 Codex CLI:
 
 ```bash
-codex plugin marketplace add Pythoughts-labs/designer-skill
+codex plugin marketplace add PyModel/designer-skill
 ```
 
-Then install **designer-skill** from the **pythoughts-labs** marketplace in `/plugins`. The skill appears as `designer-skill:designer-skill`.
+Then install **designer-skill** from the **pymodel** marketplace in `/plugins`. The skill appears as `designer-skill:designer-skill`.
 
 **Cursor:** install from the marketplace (or open this repo). Plugin ships `mcp.json`, skills, and `/designer-setup` · `/designer-status` commands.
 
@@ -146,7 +153,7 @@ Same one-liner everywhere. No API key. Repo-root `mcp.json` is the canonical MCP
 }
 ```
 
-**Updates:** `@latest` for newest npm; pin @0.11.0 for teams. Plugin skill content updates separately (`/plugin update …`). Registry: `io.github.pythoughts-labs/designer-skill-mcp` (publish via `mcp-publisher` after npm release).
+**Updates:** `@latest` for newest npm; pin @0.11.0 for teams. Plugin skill content updates separately (`/plugin update …`). Registry: `io.github.pymodel/designer-skill-mcp` (publish via `mcp-publisher` after npm release).
 
 <div align="center">
 
