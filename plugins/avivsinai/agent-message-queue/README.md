@@ -75,6 +75,10 @@ For Homebrew installations:
 brew upgrade amq
 ```
 
+Retire live wakes started by the previous Cellar binary first. If a leftover
+lock's image directory is gone, `wake check` reports `binary_dir_gone`; remove
+it with `amq doctor --ops --fix-wake-locks`.
+
 GitHub Actions `verify-brew-release` confirms a published tag installs from
 `avivsinai/tap/amq` and that `amq --version` matches that tag. It does not
 replace `brew upgrade` on an operator machine.
@@ -212,6 +216,17 @@ result and exits `6`; it never invents a trust, stale-conversation, rebind, or
 degraded-capability decision. Launch configuration uses the resume vocabulary
 `resume`, `fresh`, or `disabled`. See the [public launch API guide](docs/launch-api.md)
 and the [v1 JSON schema](schemas/launch-api-v1.schema.json).
+
+The public launch contract is `0.61.1`. A caller negotiates every feature it
+uses: `placement`, `initial_input` (argument only; `stdin` and `file` stay typed
+but return `initial_input_unsupported` until real seams exist), `base_root`,
+`on_live`, `caller_context`, `executable_identity`, and `wrapper`. New Prepare
+calls use `subject_schema` 2. `PreviewV1.capabilities` reports adapter grammar
+without executing a caller-supplied provider. `wrapper` is a typed participant
+field and is advertised. amq-squad maps
+`current-window` to `current_window`, `vertical` to `columns`, and `horizontal`
+to `rows`; the decoder accepts only those underscore enums. Details live in
+[docs/launch-api.md](docs/launch-api.md).
 
 Each command sets up the session environment, starts wake notifications, and
 launches the agent. See [COOP.md](COOP.md#running-co-op-mode) for co-op
